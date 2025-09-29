@@ -1,0 +1,82 @@
+/* Estilos Gerais */
+body {
+    /* ALTERADO: Usa uma variável do Bootstrap. Será claro no modo claro e escuro no modo escuro. */
+    background-color: var(--bs-body-bg);
+}
+
+.login-container {
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 30px;
+    /* ALTERADO: Usa variáveis para o fundo e borda se adaptarem ao tema */
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    margin-bottom: 2rem;
+}
+
+
+/* --- ESTILOS PARA TABELA RESPONSIVA EM FORMATO DE CARD (VERSÃO FINAL) --- */
+
+@media screen and (max-width: 768px) {
+    .table-responsive-stack thead {
+        display: none;
+    }
+
+    .table-responsive-stack,
+    .table-responsive-stack tbody,
+    .table-responsive-stack tr,
+    .table-responsive-stack td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-responsive-stack tr {
+        margin-bottom: 1rem;
+        /* ALTERADO: Usa a variável de cor de borda do Bootstrap */
+        border: 1px solid var(--bs-border-color);
+        border-radius: .25rem;
+    }
+
+    .table-responsive-stack td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: .75rem;
+        text-align: right;
+        border-top: none;
+    }
+
+    .table-responsive-stack tr td:first-child {
+        text-align: center;
+        /* ALTERADO: Usa a variável de fundo terciário do Bootstrap */
+        background-color: var(--bs-tertiary-bg);
+        font-weight: bold;
+        font-size: 1.1rem;
+        justify-content: center;
+    }
+
+    .table-responsive-stack td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        white-space: nowrap;
+        margin-right: 1rem;
+    }
+
+    .table-responsive-stack tr td:first-child::before {
+        display: none;
+    }
+
+    .table-responsive-stack td[data-label="Email"] {
+        word-break: break-all;
+    }
+    
+    .table-responsive-stack td[data-label="Ações"] .btn {
+        margin-left: 5px;
+    }
+}
